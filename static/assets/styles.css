@@ -1,0 +1,229 @@
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+/* 16 box sizing border-box på samtliga element */
+
+html {
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+:root{
+    --color-bg-light-grey: rgb(243, 243, 243);
+    --color-bg-dark-grey: rgb(209, 209, 209);
+    --color-bg-hot-pink: #f7449d;
+
+    --color-text-link-green: rgb(0, 255, 0);
+}
+
+/* Använd denna för att se de olika elementens storlek
+Eller så använder ni dev tools i chrome och inspekterar */
+.box{
+    border: 1px solid red;
+}
+
+/* 1. All text blå */
+
+html{
+    color: blue;
+}
+
+/* 2. Ge body ljusgrå bakgrundsfärg */
+body{
+    background-color: var(--color-bg-light-grey);
+}
+
+/* 3. Gör alla h1 till 48px stora */
+
+h1{
+    /* 3rem = 48px */
+    font-size: 3rem;
+    font-size: 48px;
+}
+
+/* 4. Gör alla p-element fetstilta */
+p{
+    font-weight: 900;
+}
+
+/* 5. Centrera alla h2-rubriker */
+
+h2{
+    text-align: center;
+}
+
+/* 6. Ändra hela sidans typsnitt till Arial */
+html{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 7. Ta bort understrykning från alla a-länkar */
+a{
+    text-decoration: none;
+}
+
+/* 8. Ge alla paragrafer ett radavstånt på 1.6 */
+p{
+    line-height: 1.6;
+}
+
+/* 9. Gör alla h3-rubriker till versaler */
+h3{
+    text-transform: uppercase;
+}
+
+/* 10. Gör alla länkar gröna */
+a {
+    color: var(--color-text-link-green);
+}
+
+/* 11. Lägg till 20px padding inuti alla div-element */
+div{
+    padding: 1.25rem;
+}
+
+/* 12. Lägg till 30px padding mellan alla paragrafer */
+p{
+    margin: 1.875rem;
+}
+
+/* 13. Ge alla bilder en 2px svart ram */
+img{
+    max-width: 50%;
+    border: 0.125rem solid black;
+}
+
+/* 14. Gör alla knappar rundade med 5px rundade hörn */
+button{
+    border-radius: 5px;
+}
+
+/* 15. skapa en div med 300px w och 200px h */
+#ex-15{
+    width: 300px;
+    height: 200px;
+}
+
+/* 17. Centrera en div horisontellt */
+.h-center{
+    width: 300px;
+    margin: 0 auto;
+}
+
+/* 18. Skapa en streckad border */
+.border-dashed{
+    border: 2px dashed var(--color-text-link-green);
+}
+
+/* 19. Olika padding */
+
+.various-paddings{
+    padding: 10px 20px 30px 40px;
+}
+
+/* 20. box shadow */
+.box-shadow-sm{
+    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.096);
+}
+
+.box-shadow-thick{
+    border: 6px solid black;
+    box-shadow: 12px 12px 0px black;
+}
+
+.mb-l{
+    margin-bottom: 2rem;
+}
+
+/* 21. Gör alla span-element till block-element */
+span{
+    display: block;
+}
+
+/* 22. Gör tre div-element till inline-block */
+.div-inline{
+    display: inline-block;
+}
+
+/* 23. Ändra bakgrundsfärg när man hovrar på en knapp */
+
+button:hover{
+    background-color: var(--color-bg-dark-grey);
+}
+
+div > div:first-child, div > p:first-child{
+    font-size: 1.5rem;
+}
+
+/* Vi vill ignorera första child-elementet, därav :not(:first-child) (överkurs) */
+div > div:nth-child(odd):not(:first-child),
+div > p:nth-child(odd):not(:first-child){
+    background-color: var(--color-bg-hot-pink);
+}
+
+div > div:nth-child(even), div > p:nth-child(even){
+    background-color: var(--color-bg-dark-grey);
+}
+
+/* 26. skapa en klass som gör text gul */
+.highlight{
+    background-color: black;
+    padding: 0.125rem 1rem;
+    color: yellow;
+    width: fit-content;
+}
+
+/* 27. Styla endast länkar som finns inuti ett nav-element */
+nav ul a {
+   color: var(--color-bg-hot-pink);
+   background-color: black; 
+   padding: 0.125rem 1rem;
+}
